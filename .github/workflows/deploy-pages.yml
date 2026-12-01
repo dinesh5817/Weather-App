@@ -31,7 +31,7 @@ jobs:
             exit 1
           fi
           mkdir _site
-          cp index.html styles.css script.js blackstar_v0.1.mp4 _site/
+          cp index.html styles.css script.js blackstar_demo.html blackstar_styles.css blackstar_v0.1.mp4 _site/
           python -c "import json, os; open('_site/api_key.json', 'w').write(json.dumps({'api_key': os.environ['OPENWEATHER_API_KEY']}))"
 
       - name: Configure Pages
