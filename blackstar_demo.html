@@ -681,6 +681,71 @@
             line-height: 2;
         }
 
+        /* FOUNDER */
+
+        .founder-section {
+            padding: 105px 0 115px;
+            border-top: 1px solid var(--border);
+        }
+
+        .founder-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+            gap: 64px;
+            padding: 44px;
+
+            background: #080808;
+            border: 1px solid var(--border);
+        }
+
+        .founder-name {
+            margin-top: 22px;
+            font-size: clamp(29px, 4vw, 43px);
+            font-weight: 700;
+            letter-spacing: -1.8px;
+            line-height: 1.15;
+        }
+
+        .founder-role {
+            margin-top: 14px;
+            color: #aaaaaa;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .founder-principle {
+            margin-top: 34px;
+            padding-left: 19px;
+            border-left: 1px solid #ffffff;
+            color: #d0d0d0;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .founder-principle strong {
+            color: #ffffff;
+        }
+
+        .founder-copy {
+            color: #a0a0a0;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .founder-copy p + p {
+            margin-top: 17px;
+        }
+
+        .founder-motto {
+            grid-column: 1 / -1;
+            margin-top: 28px;
+            color: #ffffff;
+            font-family: var(--mono);
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
         /* FULL DEMO */
 
         .full-demo {
@@ -912,8 +977,15 @@
             }
 
             .overview,
+            .founder-section,
             .full-demo {
                 padding: 80px 0;
+            }
+
+            .founder-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                padding: 32px 27px;
             }
 
             .info-grid {
@@ -949,10 +1021,14 @@
         @media (max-width: 430px) {
 
             .navigation {
-                gap: 10px;
+                gap: 6px;
+                flex: 0 1 auto;
+                min-width: 0;
+                max-width: calc(100% - 125px);
             }
 
             .nav-link {
+                flex-shrink: 0;
                 font-size: 7px;
             }
 
@@ -1014,10 +1090,8 @@
 
             <nav class="navigation" aria-label="Main navigation">
                 <a href="#demo" class="nav-link active">DEMO</a>
-                <a href="#dashboard" class="nav-link">DASHBOARD</a>
                 <a href="#release" class="nav-link">RELEASE</a>
-                <a href="#blackstar" class="nav-link">OVERVIEW</a>
-                <a href="#full-demo" class="nav-link">VIDEO</a>
+                <a href="#about" class="nav-link">ABOUT</a>
             </nav>
 
         </div>
@@ -1435,6 +1509,102 @@
         </section>
 
 
+        <!-- ABOUT THE FOUNDER -->
+
+        <section id="about" class="founder-section">
+
+            <div class="container">
+
+                <div class="section-top">
+
+                    <div>
+                        <div class="eyebrow">
+                            ABOUT THE FOUNDER / 003
+                        </div>
+
+                        <h2 class="section-heading">
+                            Dinesh G. Krishnan
+                        </h2>
+                    </div>
+
+                    <div class="section-number">
+                        FOUNDER / 01
+                    </div>
+
+                </div>
+
+                <div class="founder-layout">
+
+                    <div>
+                        <p class="founder-role">
+                            <em>Founder · Independent Developer ·
+                            Spaceflight Technology Enthusiast</em>
+                        </p>
+
+                        <p class="founder-principle">
+                            His work is driven by a simple principle:
+                            <strong>understand how things work, build with
+                            purpose, and push beyond what already exists.</strong>
+                        </p>
+                    </div>
+
+                    <div class="founder-copy">
+                        <p>
+                            Dinesh G. Krishnan is an independent developer
+                            with a strong interest in aerospace, spaceflight
+                            systems, software engineering, and the technologies
+                            shaping the future of space exploration.
+                        </p>
+
+                        <p>
+                            Blackstar is an expression of that approach.
+                            What began as an effort to understand and organize
+                            spacecraft flight data is developing into a broader
+                            spaceflight data and mission intelligence platform.
+                            Its initial focus is on SpaceX's Starship Integrated
+                            Flight Tests, with an emphasis on telemetry, mission
+                            events, historical flight records, and replay
+                            capabilities.
+                        </p>
+
+                        <p>
+                            Rather than treating software development as simply
+                            writing code, Dinesh approaches engineering as a
+                            process of understanding systems, evaluating data,
+                            solving problems, and connecting individual
+                            components into something meaningful. His interests
+                            extend across Python, backend engineering, databases,
+                            data processing, and interactive software systems.
+                        </p>
+
+                        <p>
+                            He is particularly interested in the intersection
+                            of software and aerospace: how raw flight data can
+                            become understandable information, how different
+                            data sources can contribute to a coherent mission
+                            picture, and how technology can make complex
+                            systems more accessible.
+                        </p>
+
+                        <p>
+                            Blackstar remains an independently developed and
+                            evolving product. The current demonstration
+                            represents an early stage of a much larger vision,
+                            with substantial development still ahead.
+                        </p>
+                    </div>
+
+                    <p class="founder-motto">
+                        DO MORE THAN YOU TAKE.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
         <!-- FULL DEMONSTRATION -->
 
         <section id="full-demo" class="full-demo">
@@ -1545,23 +1715,28 @@
 
     <script>
         const sections = document.querySelectorAll(
-            "#demo, #dashboard, #release, #blackstar, #full-demo"
+            "#demo, #dashboard, #release, #blackstar, #about, #full-demo"
         );
 
         const navLinks = document.querySelectorAll(".nav-link");
 
         const observer = new IntersectionObserver(
             entries => {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting) return;
+                const visibleSection = entries
+                    .filter(entry => entry.isIntersecting)
+                    .sort(
+                        (first, second) =>
+                            second.intersectionRatio - first.intersectionRatio
+                    )[0];
 
-                    navLinks.forEach(link => {
-                        link.classList.toggle(
-                            "active",
-                            link.getAttribute("href") ===
-                            `#${entry.target.id}`
-                        );
-                    });
+                if (!visibleSection) return;
+
+                navLinks.forEach(link => {
+                    link.classList.toggle(
+                        "active",
+                        link.getAttribute("href") ===
+                        `#${visibleSection.target.id}`
+                    );
                 });
             },
             {
